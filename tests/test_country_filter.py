@@ -23,10 +23,7 @@ class _Reader:
         return self.record
 
 
-def _patch_database(
-    monkeypatch: pytest.MonkeyPatch,
-    record: dict[str, str] | None,
-) -> _Reader:
+def _patch_database(monkeypatch: pytest.MonkeyPatch, record: dict[str, str] | None) -> _Reader:
     reader = _Reader(record)
 
     def open_database(path: object) -> _Reader:
@@ -92,10 +89,7 @@ def test_allow_action_permits_listed_value(monkeypatch: pytest.MonkeyPatch) -> N
 
 
 def test_lookup_returns_iso_country_code(monkeypatch: pytest.MonkeyPatch) -> None:
-    reader = _patch_database(
-        monkeypatch,
-        {"country_code": "GB", "country": "United Kingdom", "asn": "AS15169"},
-    )
+    reader = _patch_database(monkeypatch, {"country_code": "GB", "country": "United Kingdom", "asn": "AS15169"})
 
     assert country_filter.lookup("203.0.113.5") == "GB"
     assert reader.seen == ["203.0.113.5"]

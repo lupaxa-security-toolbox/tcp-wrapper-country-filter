@@ -76,10 +76,7 @@ def check_results(item: str, ban_list: str) -> None:
         Space-separated or comma-separated values to match.
     """
     matched = _listed(item, ban_list)
-    if ACTION == DENY_ACTION:
-        response = DENY_ACTION if matched else ALLOW_ACTION
-    else:
-        response = ALLOW_ACTION if matched else DENY_ACTION
+    response = (DENY_ACTION if matched else ALLOW_ACTION) if ACTION == DENY_ACTION else ALLOW_ACTION if matched else DENY_ACTION
     if response == DENY_ACTION:
         debug(f"{response} sshd connection from {IP} ({item}) version {__version__}")
         raise SystemExit(1)
